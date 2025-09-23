@@ -15,7 +15,11 @@ help_tests:
 	@echo "Supported Tests:"
 	@$(foreach t, ${tests_sets}, printf "   %s\n" ${t};)
 
+ifeq ($(PLAT),phytium_d3000)
+TESTS_FILE	:= plat/phytium/$(PLAT)/tests.xml
+else
 TESTS_FILE	:= tftf/tests/tests-${TESTS}.xml
+endif
 TESTS_MAKEFILE	:= tftf/tests/tests-${TESTS}.mk
 
 # Check that the selected tests file and makefile exist.
